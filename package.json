@@ -24,6 +24,7 @@
     "react-hot-toast": "^2.6.0",
     "react-i18next": "^16.2.3",
     "react-icons": "^5.5.0",
+    "react-redux": "^9.2.0",
     "react-router-dom": "^7.9.5",
     "tailwindcss": "^4.1.16",
     "yup": "^1.7.1"

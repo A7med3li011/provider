@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
+import { Globe } from "lucide-react";
+import { motion } from "framer-motion";
 
 const LanguageSwitcher = () => {
   const { i18n } = useTranslation();
@@ -15,27 +17,46 @@ const LanguageSwitcher = () => {
   };
 
   return (
-    <div className="flex gap-2">
-      <button
+    <div className="relative inline-flex items-center bg-gray-100 rounded-full p-1">
+      <Globe className="absolute left-3 w-4 h-4 text-gray-500 pointer-events-none" />
+
+      <motion.button
         onClick={() => changeLanguage("en")}
-        className={`px-4 py-2 rounded transition-colors ${
+        className={`relative px-4 py-1.5 rounded-full text-sm font-medium transition-all pl-8 ${
           i18n.language === "en"
-            ? "bg-blue-600 text-white"
-            : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+            ? "text-white"
+            : "text-gray-600 hover:text-gray-900"
         }`}
+        whileTap={{ scale: 0.95 }}
       >
-        English
-      </button>
-      <button
+        {i18n.language === "en" && (
+          <motion.div
+            layoutId="activeLanguage"
+            className="absolute inset-0 bg-gradient-to-r from-[#47b5ff] to-[#3a9de6] rounded-full shadow-md"
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          />
+        )}
+        <span className="relative z-10">EN</span>
+      </motion.button>
+
+      <motion.button
         onClick={() => changeLanguage("ar")}
-        className={`px-4 py-2 rounded transition-colors ${
+        className={`relative px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
           i18n.language === "ar"
-            ? "bg-blue-600 text-white"
-            : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+            ? "text-white"
+            : "text-gray-600 hover:text-gray-900"
         }`}
+        whileTap={{ scale: 0.95 }}
       >
-        العربية
-      </button>
+        {i18n.language === "ar" && (
+          <motion.div
+            layoutId="activeLanguage"
+            className="absolute inset-0 bg-gradient-to-r from-[#47b5ff] to-[#3a9de6] rounded-full shadow-md"
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          />
+        )}
+        <span className="relative z-10">AR</span>
+      </motion.button>
     </div>
   );
 };

@@ -9,6 +9,7 @@ import {
   Users,
   Code,
   Webhook,
+  FileText,
   ChevronRight,
   ChevronDown,
   ChevronLeft,
@@ -45,6 +46,12 @@ const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
       label: "Messaging",
       icon: MessageSquare,
       path: "/messaging",
+    },
+    {
+      id: "whatsappTemplates",
+      label: "WhatsApp Templates",
+      icon: FileText,
+      path: "/whatsapp-templates",
     },
     {
       id: "otp",
